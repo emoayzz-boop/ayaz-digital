@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,6 +6,7 @@
 <title>AYAZ DIGITAL | Creative Digital Agency</title>
 <meta name="description" content="AYAZ DIGITAL - Markaları Geleceğe Taşıyoruz. Dijital pazarlama, kreatif tasarım ve dijital deneyim ajansı.">
 <meta name="theme-color" content="#f5f6f8">
+<link rel="icon" type="image/png" href="ayaz-logo.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@ button,input,textarea,select{font:inherit}
 .header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
 .nav{height:82px;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:11px;font-family:var(--heading);font-size:20px;font-weight:800;letter-spacing:-.6px}
-.logo-mark{width:39px;height:39px;background:var(--dark);color:#fff;border-radius:9px;display:grid;place-items:center;font-size:14px;letter-spacing:-1px;position:relative}
-.logo-mark:after{content:"";position:absolute;width:7px;height:7px;background:var(--blue);border-radius:50%;right:5px;top:5px}
+.logo-mark{width:46px;height:46px;object-fit:contain;display:block;flex:0 0 46px}
+.logo-mark:after{content:none}
 .logo-name span{color:var(--blue)}
 .nav-links{display:flex;align-items:center;gap:29px;list-style:none}
 .nav-links a{font-size:13px;font-weight:600;color:#535b69;transition:.2s}
@@ -183,7 +183,7 @@ button,input,textarea,select{font:inherit}
 /* FOOTER */
 .footer{background:#141923;color:#fff;padding:55px 0 25px}
 .footer-top{display:flex;justify-content:space-between;gap:35px;flex-wrap:wrap;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.12)}
-.footer .logo-mark{background:#fff;color:var(--dark)}
+.footer .logo-mark{background:transparent}
 .footer-about{max-width:300px;color:#aab2c0;font-size:13px;margin-top:17px}
 .footer-column h4{font-size:12px;letter-spacing:1px;margin-bottom:16px}
 .footer-column a{display:block;color:#aab2c0;font-size:12px;margin:9px 0}
@@ -241,7 +241,7 @@ button,input,textarea,select{font:inherit}
 <header class="header">
   <div class="container nav">
     <a href="#anasayfa" class="logo">
-      <span class="logo-mark">AD</span>
+      <img src="ayaz-logo.png" alt="AYAZ DIGITAL" class="logo-mark">
       <span class="logo-name">AYAZ <span>DIGITAL</span></span>
     </a>
 
@@ -548,7 +548,7 @@ button,input,textarea,select{font:inherit}
     <div class="footer-top">
       <div>
         <a href="#anasayfa" class="logo">
-          <span class="logo-mark">AD</span>
+          <img src="ayaz-logo.png" alt="AYAZ DIGITAL" class="logo-mark">
           <span class="logo-name" style="color:white">AYAZ <span>DIGITAL</span></span>
         </a>
         <p class="footer-about">Markaları geleceğe taşıyan yaratıcı fikirler ve dijital çözümler.</p>
@@ -631,5 +631,3 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 </body>
 </html>
-
-
