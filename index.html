@@ -134,20 +134,29 @@ button,input,textarea,select{font:inherit}
 
 /* PORTFOLIO */
 .portfolio{background:var(--light)}
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
-.project{border-radius:13px;overflow:hidden;background:#fff;border:1px solid #e5e8ee;transition:.25s}
-.project:hover{transform:translateY(-5px)}
-.project-art{height:220px;display:grid;place-items:center;position:relative;overflow:hidden}
-.project-art.one{background:linear-gradient(135deg,#19263e,#426fbd)}
-.project-art.two{background:linear-gradient(135deg,#e5e9f1,#bbc7db)}
-.project-art.three{background:linear-gradient(135deg,#1c202a,#414b5d)}
-.project-art span{font-family:var(--heading);font-weight:800;font-size:25px;letter-spacing:2px;color:#fff;position:relative;z-index:2}
-.project-art.two span{color:#1b2536}
-.project-art:before{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.3);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.04),0 0 0 50px rgba(255,255,255,.03)}
-.project-info{padding:20px}
-.project-info h3{font-family:var(--heading);font-size:16px}
-.project-info p{font-size:12px;color:var(--muted);margin-top:5px}
-.project-note{font-size:11px;color:var(--muted);margin-top:18px}
+.portfolio-topline{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:28px}
+.portfolio-label{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#687386}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.project{border-radius:15px;overflow:hidden;background:#fff;border:1px solid #e5e8ee;transition:transform .28s,box-shadow .28s}
+.project:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(20,30,50,.10)}
+.project-art{height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:24px}
+.project-art.one{background:linear-gradient(135deg,#101827,#315da8)}
+.project-art.two{background:linear-gradient(135deg,#e8edf5,#c3cfdf)}
+.project-art.three{background:linear-gradient(135deg,#11151e,#3d4a60)}
+.project-art:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.26);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.project-art.two:before{border-color:rgba(22,35,57,.22);box-shadow:0 0 0 28px rgba(22,35,57,.035),0 0 0 58px rgba(22,35,57,.025)}
+.project-art .art-word{font-family:var(--heading);font-weight:800;font-size:clamp(20px,2.2vw,30px);letter-spacing:2px;color:#fff;text-align:center;position:relative;z-index:2}
+.project-art.two .art-word{color:#1b2536}
+.project-art .art-sub{display:block;font:700 9px var(--font);letter-spacing:4px;margin-top:12px;opacity:.75}
+.project-art .concept-tag{position:absolute;top:17px;left:17px;z-index:3;padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:30px;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;background:rgba(10,18,32,.18);backdrop-filter:blur(8px)}
+.project-art.two .concept-tag{color:#1b2536;border-color:rgba(27,37,54,.2);background:rgba(255,255,255,.35)}
+.project-info{padding:22px}
+.project-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.project-category{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
+.project-index{font-size:11px;color:#9aa2af;font-weight:700}
+.project-info h3{font-family:var(--heading);font-size:18px}
+.project-info p{font-size:13px;color:var(--muted);margin-top:7px}
+.project-note{font-size:11px;color:var(--muted);margin-top:20px;padding:13px 15px;background:#fff;border:1px solid #e5e8ee;border-radius:8px}
 
 /* CTA */
 .cta{padding:90px 0;background:#fff}
@@ -444,25 +453,54 @@ button,input,textarea,select{font:inherit}
 
 <section class="section portfolio" id="projeler">
   <div class="container">
-    <div class="eyebrow">YARATICI DÜNYAMIZ</div>
-    <h2 class="heading">Fikirler, projelere <span class="blue">dönüşür.</span></h2>
-    <p class="description">Marka, sosyal medya ve dijital deneyim alanlarında proje geliştirme hedefimiz.</p>
+    <div class="eyebrow">SEÇİLİ KONSEPT ÇALIŞMALAR</div>
+    <h2 class="heading">Fikirler, güçlü <span class="blue">deneyimlere</span> dönüşür.</h2>
+    <p class="description">Marka kimliği, sosyal medya ve web deneyimi için geliştirdiğimiz yaratıcı konsept alanları.</p>
+
+    <div class="portfolio-topline">
+      <span class="portfolio-label">AYAZ DIGITAL / CREATIVE PORTFOLIO</span>
+      <span class="portfolio-label">01 — 03 / CONCEPT SERIES</span>
+    </div>
 
     <div class="portfolio-grid">
       <article class="project">
-        <div class="project-art one"><span>BRAND IDENTITY</span></div>
-        <div class="project-info"><h3>Marka Kimliği</h3><p>Görsel kimlik ve tasarım</p></div>
+        <div class="project-art one">
+          <span class="concept-tag">KONSEPT 01</span>
+          <div class="art-word">BRAND<br>IDENTITY<span class="art-sub">BUILD A DISTINCTIVE BRAND</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Marka Tasarımı</span><span class="project-index">01 / 03</span></div>
+          <h3>Güçlü Marka Kimliği</h3>
+          <p>Logo yaklaşımı, görsel dil ve tutarlı marka deneyimi için konsept çalışma.</p>
+        </div>
       </article>
+
       <article class="project">
-        <div class="project-art two"><span>SOCIAL MEDIA</span></div>
-        <div class="project-info"><h3>Sosyal Medya</h3><p>İçerik ve dijital iletişim</p></div>
+        <div class="project-art two">
+          <span class="concept-tag">KONSEPT 02</span>
+          <div class="art-word">SOCIAL<br>STUDIO<span class="art-sub">CONTENT WITH PURPOSE</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Sosyal Medya</span><span class="project-index">02 / 03</span></div>
+          <h3>İçerik ve Sosyal Medya</h3>
+          <p>İçerik planı, yaratıcı görsel düzen ve dijital iletişim konsepti.</p>
+        </div>
       </article>
+
       <article class="project">
-        <div class="project-art three"><span>WEB EXPERIENCE</span></div>
-        <div class="project-info"><h3>Web Deneyimi</h3><p>Web tasarımı ve dijital deneyim</p></div>
+        <div class="project-art three">
+          <span class="concept-tag">KONSEPT 03</span>
+          <div class="art-word">DIGITAL<br>EXPERIENCE<span class="art-sub">DESIGNED FOR TOMORROW</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Web Tasarımı</span><span class="project-index">03 / 03</span></div>
+          <h3>Modern Web Deneyimi</h3>
+          <p>Kullanıcı deneyimi, sade arayüz ve mobil uyumlu web konsepti.</p>
+        </div>
       </article>
     </div>
-    <p class="project-note">Bu alanlar örnek proje kategorileridir. Gerçek çalışmalar tamamlandıkça portföy güncellenecektir.</p>
+
+    <p class="project-note">Bilgilendirme: Bu görseller AYAZ DIGITAL için hazırlanmış konsept sunumlardır; tamamlanmış müşteri projeleri olarak gösterilmemektedir.</p>
   </div>
 </section>
 
@@ -488,14 +526,17 @@ button,input,textarea,select{font:inherit}
         <button class="faq-question">AYAZ DIGITAL hangi alanlarda çalışıyor? <span>+</span></button>
         <div class="faq-answer">Sosyal medya, dijital pazarlama, yaratıcı içerik, marka kimliği, web tasarımı ve e-ticaret alanlarında çözümler geliştirmeyi hedefliyoruz.</div>
       </div>
+
       <div class="faq-item">
         <button class="faq-question">Projeler için nasıl iletişime geçebilirim? <span>+</span></button>
         <div class="faq-answer">İletişim bölümündeki form üzerinden projenizle ilgili bilgileri paylaşabilirsiniz.</div>
       </div>
+
       <div class="faq-item">
         <button class="faq-question">Markalara özel çözümler sunuluyor mu? <span>+</span></button>
         <div class="faq-answer">Her markanın ihtiyaçları farklıdır. Projeye ve hedeflere uygun çalışma planı oluşturmayı amaçlıyoruz.</div>
       </div>
+
       <div class="faq-item">
         <button class="faq-question">Uluslararası projeler hedefleniyor mu? <span>+</span></button>
         <div class="faq-answer">İlk aşamada Türkiye pazarına odaklanırken uzun vadede uluslararası projelerde de yer almak hedeflenmektedir.</div>
@@ -513,8 +554,14 @@ button,input,textarea,select{font:inherit}
       <div class="contact-info">
         <h3>Birlikte neler yapabiliriz?</h3>
         <p>Projenizi ve ihtiyaçlarınızı paylaşın. Dijital yolculuğunuz için ilk adımı birlikte planlayalım.</p>
-        <div class="contact-detail"><strong>AYAZ DIGITAL</strong><span>Creative Digital Agency</span></div>
-        <div class="contact-detail"><strong>Çalışma Alanı</strong><span>Türkiye ve uluslararası dijital projeler</span></div>
+        <div class="contact-detail">
+          <strong>AYAZ DIGITAL</strong>
+          <span>Creative Digital Agency</span>
+        </div>
+        <div class="contact-detail">
+          <strong>Çalışma Alanı</strong>
+          <span>Türkiye ve uluslararası dijital projeler</span>
+        </div>
       </div>
 
       <form class="contact-form" id="contactForm">
@@ -553,18 +600,21 @@ button,input,textarea,select{font:inherit}
         </a>
         <p class="footer-about">Markaları geleceğe taşıyan yaratıcı fikirler ve dijital çözümler.</p>
       </div>
+
       <div class="footer-column">
         <h4>KEŞFEDİN</h4>
         <a href="#hakkimizda">Hakkımızda</a>
         <a href="#hizmetler">Hizmetler</a>
         <a href="#projeler">Projeler</a>
       </div>
+
       <div class="footer-column">
         <h4>İLETİŞİM</h4>
         <a href="#iletisim">İletişime Geç</a>
         <a href="#sss">Sıkça Sorulan Sorular</a>
       </div>
     </div>
+
     <div class="footer-bottom">
       <span>© <span id="year"></span> AYAZ DIGITAL. Tüm hakları saklıdır.</span>
       <span>Markaları Geleceğe Taşıyoruz.</span>
