@@ -1,1 +1,1364 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AYAZ DIGITAL | Dijital Pazarlama ve Kreatif Ajans</title>
+  <meta name="description" content="AYAZ DIGITAL, markaların dijital dünyada büyümesi için yaratıcı çözümler, sosyal medya yönetimi ve dijital pazarlama hizmetleri sunar.">
+  <meta name="theme-color" content="#08090c">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #101217;
+      --surface2: #151922;
+      --white: #f5f7fa;
+      --muted: #9299a7;
+      --blue: #3978ff;
+      --blue-light: #76a2ff;
+      --border: rgba(255,255,255,.09);
+      --font: "DM Sans", sans-serif;
+      --heading: "Space Grotesk", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      color: var(--blue-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--heading);
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      max-width: 720px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 580px;
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .blue {
+      color: var(--blue-light);
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(8,9,12,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--heading);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo-symbol {
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 15px;
+      box-shadow: 0 0 20px rgba(57,120,255,.18);
+    }
+
+    .logo span:last-child {
+      color: var(--blue-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #c2c7d1;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-light);
+    }
+
+    .nav-button {
+      padding: 12px 20px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .nav-button:hover,
+    .button-primary:hover {
+      background: #245fdc;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      padding: 170px 0 110px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 40%, rgba(44,100,230,.20), transparent 38%),
+        radial-gradient(ellipse at 15% 80%, rgba(34,65,130,.12), transparent 35%),
+        #08090c;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .13;
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border: 1px solid rgba(118,162,255,.25);
+      background: rgba(57,120,255,.08);
+      color: #b5ccff;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      box-shadow: 0 0 12px var(--blue);
+    }
+
+    .hero h1 {
+      font-family: var(--heading);
+      font-size: clamp(46px, 8vw, 88px);
+      line-height: 1.02;
+      letter-spacing: -5px;
+      max-width: 850px;
+    }
+
+    .hero h1 span {
+      color: var(--blue-light);
+    }
+
+    .hero-text {
+      color: #a7adba;
+      max-width: 590px;
+      font-size: 17px;
+      margin: 28px 0 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+      cursor: pointer;
+    }
+
+    .button-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .button-outline {
+      border: 1px solid rgba(255,255,255,.2);
+      color: white;
+    }
+
+    .button-outline:hover {
+      border-color: var(--blue-light);
+      color: var(--blue-light);
+    }
+
+    .hero-bottom {
+      display: flex;
+      gap: 45px;
+      margin-top: 75px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--heading);
+      font-size: 19px;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 390px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(57,120,255,.28), transparent 45%),
+        linear-gradient(145deg, #171c28, #0d1017);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-monogram {
+      font-family: var(--heading);
+      font-size: clamp(100px, 18vw, 190px);
+      font-weight: 700;
+      letter-spacing: -18px;
+      color: rgba(255,255,255,.92);
+      text-shadow: 0 0 60px rgba(57,120,255,.3);
+      padding-right: 18px;
+    }
+
+    .about-corner {
+      position: absolute;
+      bottom: 22px;
+      left: 25px;
+      color: #aeb8ca;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      margin-top: 22px;
+      font-size: 15px;
+    }
+
+    .about-points {
+      margin-top: 28px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .about-point {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      font-size: 14px;
+      color: #dce0e8;
+    }
+
+    .check {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--blue-light);
+      background: rgba(57,120,255,.14);
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #0c0e13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 30px;
+      min-height: 245px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #141720, #0e1016);
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(57,120,255,.55);
+      background: #151a25;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(57,120,255,.12);
+      border: 1px solid rgba(57,120,255,.2);
+      color: var(--blue-light);
+      font-size: 21px;
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      font-family: var(--heading);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PROCESS */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .process-card {
+      border-top: 1px solid rgba(118,162,255,.4);
+      padding-top: 23px;
+    }
+
+    .process-number {
+      font-family: var(--heading);
+      font-size: 38px;
+      color: var(--blue-light);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .process-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio {
+      background: #0c0e13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .portfolio-card {
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #141821;
+    }
+
+    .portfolio-art {
+      min-height: 175px;
+      display: grid;
+      place-items: center;
+      font-family: var(--heading);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.88);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(57,120,255,.32), transparent 55%),
+        linear-gradient(135deg, #1b2436, #10131b);
+    }
+
+    .portfolio-info {
+      padding: 18px;
+    }
+
+    .portfolio-info h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .portfolio-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .portfolio-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 90px 0;
+    }
+
+    .cta-box {
+      padding: 65px 30px;
+      text-align: center;
+      border: 1px solid rgba(57,120,255,.28);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(57,120,255,.22), transparent 60%),
+        #11151e;
+    }
+
+    .cta-box h2 {
+      font-family: var(--heading);
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin: 18px auto 28px;
+      max-width: 530px;
+      font-size: 14px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      max-width: 800px;
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 23px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-question span:last-child {
+      color: var(--blue-light);
+      font-size: 22px;
+    }
+
+    .faq-answer {
+      display: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 0 35px 22px 0;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #0c0e13;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 65px;
+      margin-top: 45px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 17px;
+    }
+
+    .contact-detail {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .contact-detail strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .contact-detail span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 15px;
+      color: white;
+      background: #141821;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: var(--blue);
+    }
+
+    .contact-form textarea {
+      min-height: 135px;
+      resize: vertical;
+    }
+
+    .contact-form select option {
+      background: #141821;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      background: #08090c;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: #b9bfca;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue-light);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 35px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .nav-inner {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: #0d1017;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 145px 0 75px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero-text {
+        font-size: 15px;
+      }
+
+      .hero-bottom {
+        gap: 25px;
+        margin-top: 50px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 280px;
+      }
+
+      .section-heading-row {
+        display: block;
+      }
+
+      .service-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 45px 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a href="#anasayfa" class="logo">
+        <span class="logo-symbol">AD</span>
+        <span>AYAZ <span>DIGITAL</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+
+      <a href="#iletisim" class="nav-button">Bizimle İletişime Geç</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="anasayfa">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="hero-tag">DIGITAL MARKETING & CREATIVE AGENCY</div>
+
+          <h1>
+            Markaları<br>
+            <span>Geleceğe</span> Taşıyoruz.
+          </h1>
+
+          <p class="hero-text">
+            Strateji, yaratıcılık ve teknolojiyi bir araya getiriyoruz.
+            Markaların dijital dünyada güçlü bir kimlik oluşturmasına
+            ve sürdürülebilir şekilde büyümesine yardımcı oluyoruz.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#hizmetler" class="button button-primary">
+              Hizmetlerimizi Keşfet →
+            </a>
+
+            <a href="#iletisim" class="button button-outline">
+              Projeni Anlatalım
+            </a>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-stat">
+              <strong>STRATEJİ</strong>
+              <span>Doğru planlama</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>YARATICILIK</strong>
+              <span>Özgün fikirler</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>TEKNOLOJİ</strong>
+              <span>Dijital çözümler</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="hakkimizda">
+      <div class="container about-grid">
+
+        <div class="about-visual">
+          <div class="about-monogram">AD</div>
+          <div class="about-corner">CREATIVE DIGITAL THINKING</div>
+        </div>
+
+        <div>
+          <div class="section-label">BİZ KİMİZ?</div>
+
+          <h2 class="section-title">
+            Dijital dünyada fark yaratmak için <span class="blue">buradayız.</span>
+          </h2>
+
+          <p class="about-text">
+            AYAZ DIGITAL, markaların dijital dünyadaki yolculuklarını
+            desteklemek amacıyla oluşturulmuş yaratıcı bir ajans markasıdır.
+            Pazarlama, tasarım, içerik ve teknoloji alanlarını tek bir
+            çatı altında buluşturmayı hedefler.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <span class="check">✓</span>
+              Stratejik ve yaratıcı yaklaşım
+            </div>
+
+            <div class="about-point">
+              <span class="check">✓</span>
+              Markaya özel dijital çözümler
+            </div>
+
+            <div class="about-point">
+              <span class="check">✓</span>
+              Sürekli gelişim ve yenilik
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="hizmetler">
+      <div class="container">
+
+        <div class="section-heading-row">
+          <div>
+            <div class="section-label">NELER YAPIYORUZ?</div>
+            <h2 class="section-title">
+              Markanız için <span class="blue">dijital çözümler.</span>
+            </h2>
+          </div>
+
+          <p class="section-description">
+            Dijital ihtiyaçları tek bir noktada buluşturan hizmet alanlarımızı keşfedin.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-icon">◈</div>
+            <h3>AYAZ MEDIA</h3>
+            <p>Video prodüksiyon, yaratıcı içerik üretimi ve dijital görsel çalışmalar.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>AYAZ SOCIAL</h3>
+            <p>Sosyal medya stratejisi, hesap yönetimi ve marka iletişimi.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">↗</div>
+            <h3>AYAZ ADS</h3>
+            <p>Dijital reklam stratejileri, kampanya planlaması ve performans analizi.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✳</div>
+            <h3>AYAZ CREATOR</h3>
+            <p>İçerik üreticileri, influencer projeleri ve marka iş birlikleri.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>AYAZ E-COMMERCE</h3>
+            <p>E-ticaret markaları için dijital büyüme ve mağaza destek çözümleri.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>AYAZ DIGITAL LAB</h3>
+            <p>Web tasarımı, dijital deneyim ve teknoloji odaklı yaratıcı projeler.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="surec">
+      <div class="container">
+
+        <div class="section-label">ÇALIŞMA SÜRECİMİZ</div>
+        <h2 class="section-title">
+          Fikirden sonuca, <span class="blue">birlikte.</span>
+        </h2>
+
+        <p class="section-description">
+          Her projeyi planlı, şeffaf ve hedef odaklı bir süreçle ele alıyoruz.
+        </p>
+
+        <div class="process-grid">
+
+          <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Keşif</h3>
+            <p>Markanızı, ihtiyaçlarınızı ve hedeflerinizi anlamaya odaklanırız.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Strateji</h3>
+            <p>Projenize uygun yaratıcı ve uygulanabilir bir yol haritası oluştururuz.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Üretim</h3>
+            <p>Belirlenen stratejiyi tasarım, içerik ve dijital çözümlerle hayata geçiririz.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>Gelişim</h3>
+            <p>Sonuçları değerlendirir, iyileştirme fırsatlarını belirleriz.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section portfolio" id="projeler">
+      <div class="container">
+
+        <div class="section-label">YARATICI DÜNYAMIZ</div>
+        <h2 class="section-title">
+          Fikirler, projelere <span class="blue">dönüşür.</span>
+        </h2>
+
+        <p class="section-description">
+          Farklı dijital alanlarda geliştirmeyi hedeflediğimiz proje kategorileri.
+        </p>
+
+        <div class="portfolio-grid">
+
+          <article class="portfolio-card">
+            <div class="portfolio-art">BRAND IDENTITY</div>
+            <div class="portfolio-info">
+              <h3>Marka Kimliği</h3>
+              <p>Logo, tasarım ve kurumsal görünüm</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <div class="portfolio-art">SOCIAL MEDIA</div>
+            <div class="portfolio-info">
+              <h3>Sosyal Medya</h3>
+              <p>İçerik ve dijital iletişim</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <div class="portfolio-art">WEB EXPERIENCE</div>
+            <div class="portfolio-info">
+              <h3>Web Deneyimi</h3>
+              <p>Web tasarımı ve dijital deneyim</p>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="portfolio-note">
+          Bu alanlar örnek proje kategorileridir. Gerçek müşteri çalışmaları eklendikçe güncellenecektir.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+
+          <div class="section-label">BİRLİKTE BAŞLAYALIM</div>
+
+          <h2>
+            Markanızın bir sonraki adımını <span class="blue">birlikte atalım.</span>
+          </h2>
+
+          <p>
+            Fikrinizi, hedefinizi veya projenizi bizimle paylaşın.
+            Dijital yolculuğunuz için doğru adımları birlikte planlayalım.
+          </p>
+
+          <a href="#iletisim" class="button button-primary">
+            İletişime Geç →
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="sss">
+      <div class="container">
+
+        <div class="section-label">MERAK EDİLENLER</div>
+        <h2 class="section-title">
+          Sıkça sorulan <span class="blue">sorular.</span>
+        </h2>
+
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question">
+              AYAZ DIGITAL hangi alanlarda hizmet sunmayı hedefliyor?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Sosyal medya, dijital pazarlama, içerik üretimi, marka kimliği,
+              web tasarımı ve e-ticaret alanlarında çözümler geliştirmeyi hedefliyoruz.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Projeler için nasıl iletişime geçebilirim?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              İletişim bölümündeki formu doldurarak projeniz hakkında
+              ilk bilgileri paylaşabilirsiniz.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Her markaya özel çalışma yapılıyor mu?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Hedefler ve ihtiyaçlar doğrultusunda markaya özel stratejiler
+              ve çalışma planları oluşturulması amaçlanmaktadır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              AYAZ DIGITAL yurt dışına açılmayı hedefliyor mu?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Evet. İlk aşamada Türkiye pazarına odaklanırken uzun vadede
+              uluslararası projelerde yer almak hedeflenmektedir.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="iletisim">
+      <div class="container">
+
+        <div class="section-label">İLETİŞİM</div>
+        <h2 class="section-title">
+          Bir fikriniz mi var? <span class="blue">Konuşalım.</span>
+        </h2>
+
+        <div class="contact-grid">
+
+          <div class="contact-info">
+            <h3>Birlikte neler yapabiliriz?</h3>
+
+            <p>
+              Projenizi ve ihtiyaçlarınızı bize anlatın.
+              İlk adımı birlikte planlayalım.
+            </p>
+
+            <div class="contact-detail">
+              <strong>AYAZ DIGITAL</strong>
+              <span>Digital Marketing & Creative Agency</span>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Çalışma Alanı</strong>
+              <span>Türkiye ve uluslararası dijital projeler</span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+
+            <div class="form-row">
+              <input type="text" id="name" placeholder="Adınız" required>
+              <input type="email" id="email" placeholder="E-posta adresiniz" required>
+            </div>
+
+            <input type="text" id="subject" placeholder="Konu" required>
+
+            <select id="service" required>
+              <option value="">İlgilendiğiniz hizmeti seçin</option>
+              <option>AYAZ MEDIA</option>
+              <option>AYAZ SOCIAL</option>
+              <option>AYAZ ADS</option>
+              <option>AYAZ CREATOR</option>
+              <option>AYAZ E-COMMERCE</option>
+              <option>AYAZ DIGITAL LAB</option>
+              <option>Diğer</option>
+            </select>
+
+            <textarea id="message" placeholder="Projenizden bahsedin..." required></textarea>
+
+            <button type="submit" class="button button-primary">
+              Mesaj Taslağı Oluştur →
+            </button>
+
+            <p class="form-note">
+              Bu form, varsayılan e-posta uygulamanızda bir mesaj taslağı açar.
+              Mesajı göndermeden önce alıcı adresini eklemeniz gerekir.
+            </p>
+
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+
+      <a href="#anasayfa" class="logo">
+        <span class="logo-symbol">AD</span>
+        <span>AYAZ <span>DIGITAL</span></span>
+      </a>
+
+      <p class="footer-copy">
+        © <span id="year"></span> AYAZ DIGITAL. Tüm hakları saklıdır.
+      </p>
+
+      <div class="footer-links">
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // MOBİL MENÜ
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent =
+        navLinks.classList.contains("open") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // SIKÇA SORULAN SORULAR
+    document.querySelectorAll(".faq-question").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const item = button.parentElement;
+        const isActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(function (faq) {
+          faq.classList.remove("active");
+          faq.querySelector(".faq-question span:last-child").textContent = "+";
+        });
+
+        if (!isActive) {
+          item.classList.add("active");
+          button.querySelector("span:last-child").textContent = "−";
+        }
+      });
+    });
+
+    // İLETİŞİM FORMU
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const subject = document.getElementById("subject").value;
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value;
+
+      const body =
+        "Ad: " + name + "\n" +
+        "E-posta: " + email + "\n" +
+        "Konu: " + subject + "\n" +
+        "Hizmet: " + service + "\n\n" +
+        "Mesaj:\n" + message;
+
+      const mailUrl =
+        "mailto:?subject=" + encodeURIComponent("AYAZ DIGITAL - " + subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailUrl;
+    });
+
+    // OTOMATİK YIL
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+
